@@ -4,7 +4,7 @@ Ein Teil der Skills hier stammt aus fremden Repos. Diese Datei hält fest, woher
 Stand und was ich beim Übernehmen verändert habe. Lizenztexte liegen in
 [`lizenzen/`](lizenzen/).
 
-Eigenentwicklungen sind `media-skill`, `schulung` und `grill-me` — sie tauchen hier nicht auf.
+Eigenentwicklungen sind `media-skill`, `schulung`, `grill-me` und `kurzvideo` — die ersten drei tauchen hier nicht auf. `kurzvideo` steht unten, weil er Teile fremder Skills enthält.
 
 | Quelle | Lizenz | übernommener Stand |
 |---|---|---|
@@ -14,8 +14,10 @@ Eigenentwicklungen sind `media-skill`, `schulung` und `grill-me` — sie tauchen
 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | MIT, © 2026 Bradley Bonanno | `83da59f` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT, © 2026 Matt Pocock | `84fdeff` |
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0, HeyGen | `d94708e` |
+| [rediumvex/viral-hooks-skill](https://github.com/rediumvex/viral-hooks-skill) | MIT, © 2026 Roman Knox | `e26b339` |
+| [aaron-he-zhu/aaron-marketing-skills](https://github.com/aaron-he-zhu/aaron-marketing-skills) | Apache-2.0 | `950e8d9` |
 
-Alle `SKILL.md` und `references/` sind **unverändert** übernommen. Was ich weggelassen habe,
+Alle `SKILL.md` und `references/` sind **unverändert** übernommen — mit einer Ausnahme: ein Absatz in `hyperframes/SKILL.md` (siehe unten). Was ich weggelassen habe,
 steht jeweils darunter.
 
 ---
@@ -157,3 +159,27 @@ bash skills/installieren.sh
 ```
 
 Danach hier den neuen Stand vermerken, damit der nächste Abgleich weiß, worauf er aufsetzt.
+
+## kurzvideo (eigener Skill aus drei Quellen)
+
+Selbst zusammengestellt, angebunden an `hyperframes`. Enthält:
+
+| Datei | Quelle | übernommen |
+|---|---|---|
+| `references/hooks-database.md` | rediumvex/viral-hooks-skill, `hooks-database.md` | unverändert |
+| `references/platform-limits.md` | coreyhaines31/marketingskills `7f27586`, `skills/social/references/platform-limits.md` | unverändert |
+| `references/strategie.md` | ebd., `social/SKILL.md` und `references/short-form-video.md` | auf Deutsch gekürzt; die dortige Hook-Sammlung fehlt bewusst, weil `hooks-database.md` sie abdeckt |
+| `SKILL.md` Phase 1 | rediumvex/viral-hooks-skill, `SKILL.md` | Vorgehen sinngemäß |
+| `SKILL.md` Phase 2–3 | aaron-he-zhu/aaron-marketing-skills, `social/craft/short-video-scripter/SKILL.md` | Halte-Abschnitte und Prüfung ohne Ton sinngemäß; ohne dessen Memory-, Claims- und ECHO-Infrastruktur |
+
+Lizenztexte: `lizenzen/rediumvex.LICENSE`, `lizenzen/aaron-he-zhu.LICENSE`, `lizenzen/coreyhaines31.LICENSE`.
+
+**Was er nicht doppelt:** Stimme (Kokoro), Untertitel und Lautheit liegen bei `media-use`,
+Mischen bei `hyperframes-audio`, Animation bei `hyperframes-animation`/`-keyframes`, allgemeine
+Ränder bei `hyperframes-studio`. `kurzvideo` verweist nur darauf. Neu sind die app-genauen
+sicheren Bereiche, die strenger sind als die allgemeinen 80 %.
+
+**Änderung an `hyperframes/SKILL.md`:** In § 2 steht vor „Resolve common ambiguities“ ein
+Absatz, der bei Social-Kurzvideos zuerst `/kurzvideo` lädt. Er ist als „local addition, not
+upstream“ markiert. Wer `npx hyperframes skills update hyperframes` laufen lässt oder neu aus
+dem Quell-Repo kopiert, muss ihn wieder einsetzen.

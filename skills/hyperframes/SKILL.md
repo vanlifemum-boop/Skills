@@ -74,6 +74,8 @@ Use the first matching row. Match the requested **deliverable**, not a word or f
 
 Before finalizing the route, read `references/routes/<workflow>.md` — one small file per route: the canonical input/output/trigger contract (available before lazy-installed workflow skills are present) plus that route's interview entry. If the candidate does not satisfy its contract, continue routing instead of forcing the match. Read only the matched route's file.
 
+**Social short video (local addition, not upstream):** When the deliverable is a short video for TikTok, Instagram Reels, YouTube Shorts, or Pinterest, load `/kurzvideo` before routing. It owns hooks, the second-by-second script, the muted-viewing check, per-app safe zones, titles, descriptions, publishing, and analytics; it hands the script back here, and the table above still picks the workflow.
+
 ### Resolve common ambiguities
 
 - A short animated title, logo sting, stat hit, chart hit, map hit, or standalone lower-third is `/motion-graphics` when it is unnarrated and motion is the message. A static title card, narrated sequence, longer montage, or custom loop is `/general-video`.

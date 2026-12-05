@@ -17,8 +17,9 @@ Dieser Skill ist die Social-Schicht über HyperFrames. Er entscheidet **was** in
 und **wie** es auf die Plattform geht. **Wie** gerendert wird, regeln die HyperFrames-Skills;
 was dort steht, wird hier nicht wiederholt.
 
-Kein Higgsfield, keine bezahlten Bild- oder Videogeneratoren. Figuren, Stimmen und Musik
-entstehen lokal, damit sie über alle Videos gleich bleiben.
+Kein Higgsfield. Figuren, Stimmen und Musik entstehen lokal, damit sie über alle Videos
+gleich bleiben. Braucht ein Video ausnahmsweise ein KI-Bild, eine Filmszene oder eine
+Sprachaufnahme von außen, läuft das über `/media-skill` (kie.ai, mit Kostenvoranschlag).
 
 Zusammengestellt aus drei freien GitHub-Skills (Herkunft in `../HERKUNFT.md`):
 

@@ -2,22 +2,23 @@
 name: schulung
 description: >
   Interaktive Schulung, Lektion oder Kursmodul als eine einzige offline lauffähige HTML-Datei
-  erstellen — mit cineastischen KI-Videos (Higgsfield/Seedance 2.0), beat-synchronen
-  Erklär-Animationen (HyperFrames), Voiceover in beliebiger Sprache (ElevenLabs über
-  Higgsfield), KI-Bildern, Gamification und Quiz-Interaktionen. Für Unternehmen
+  erstellen — mit KI-Filmszenen, Voiceover in beliebiger Sprache und KI-Bildern über
+  kie.ai (Abrechnung pro Stück, kein Abo), beat-synchronen Erklär-Animationen
+  (HyperFrames), Gamification und Quiz-Interaktionen. Für Unternehmen
   (Mitarbeiterschulung, Compliance, Onboarding), Coaches (Kursmodule, Klientenmaterial),
   Lehrkräfte (Unterrichtseinheiten) und Kursanbieter (E-Learning, Selbstlernkurse).
   Nutzen bei: "interaktive Schulung", "Schulungsvideo", "E-Learning", etc.
 ---
 
-# /schulung — Interaktive Lerneinheit mit Higgsfield + HyperFrames + Claude
+# /schulung — Interaktive Lerneinheit mit kie.ai + HyperFrames + Claude
 
 Erstellt eine story-getriebene, interaktive Lernreise als **eine einzige HTML-Datei**:
 Level-Struktur, Videos mit Voiceover, Erklär-Animationen synchron zur Stimme, Spiele und
 Entscheidungsszenarien, Wissenscheck, Fortschritt in localStorage. Läuft offline per
 Doppelklick, teilbar per Mail/Drive/LMS.
 
-**Voraussetzungen:** Higgsfield MCP verbunden (Credits!), HyperFrames-Skills installiert
+**Voraussetzungen:** `KIE_API_KEY` gesetzt und `/media-skill` installiert (alle kie.ai-Aufrufe
+laufen über dessen `scripts/kie.py` — Preisrechner, Download, Protokoll), HyperFrames-Skills installiert
 (`npx skills add heygen-com/hyperframes`), ffmpeg, Node 22+, Whisper (`pip install openai-whisper`).
 
 ## Der Ablauf hat zwei Teile — niemals vermischen
@@ -25,13 +26,13 @@ Doppelklick, teilbar per Mail/Drive/LMS.
 | | **TEIL 1 — Curriculum** | **TEIL 2 — Produktion** |
 |---|---|---|
 | Ergebnis | `curriculum.md` — der komplette Inhalt als Text | die fertige HTML-Datei |
-| Kosten | 0 Credits | ~110–1000 Credits |
+| Kosten | 0 € | ~0,60–4 € kie.ai-Guthaben |
 | Dauer | Minuten | ~1 Stunde |
 | Dazwischen | **Freigabe-Gate: explizites „Go" des Users abwarten** | |
 
 **Warum getrennt:** Eine Textänderung in Teil 1 ist gratis — dieselbe Änderung nach der
-Produktion kostet neues Voiceover, neuen Render und ggf. einen neuen Film (bei 9 Credits pro
-Videosekunde schnell dreistellig). Außerdem muss der Inhalt oft von Dritten freigegeben werden
+Produktion kostet neues Voiceover, neuen Render und ggf. einen neuen Film (jede Filmsekunde
+wird bezahlt, auch die weggeschnittene). Außerdem muss der Inhalt oft von Dritten freigegeben werden
 (Recht, Compliance, Kunde, Fachabteilung) — die lesen ein Dokument, kein fertiges Video.
 
 **Bringt der User bereits Material mit** (Skript, Kurskonzept, Foliensatz, Richtlinie), wird
@@ -40,7 +41,7 @@ und Interaktionen ergänzen. Nicht neu erfinden, was schon da ist.
 
 ---
 
-# TEIL 1 — CURRICULUM (keine Credits)
+# TEIL 1 — CURRICULUM (kostet nichts)
 
 ## Phase 0 — Briefing (per AskUserQuestion, alle vier Fragen auf einmal)
 
@@ -75,8 +76,8 @@ bauen — mehrere Modul-Dateien plus Startscreen mit Modulübersicht.
 - **Lernenden-Texte** (Voiceover, Bildschirmtexte, Quiz, Feedback) in der Zielsprache.
 - **Bild- und Video-Prompts IMMER auf Englisch** — die Modelle sind darauf trainiert. Dazu
   „no readable text, no captions" im Prompt, damit kein falschsprachiger Text im Bild landet.
-- **Stimme muss zur Sprache passen:** `list_voices` → Preset-Stimme der Zielsprache wählen,
-  Test-Sample generieren und mit Whisper in dieser Sprache transkribieren (`--language <code>`).
+- **Stimme muss zur Sprache passen:** Stimme der Zielsprache wählen, ein kurzes Test-Sample
+  über kie.ai erzeugen und mit Whisper in dieser Sprache transkribieren (`--language <code>`).
 - **Layout je Sprache prüfen:** Deutsch/Finnisch haben lange Komposita, die Titel sprengen;
   Spanisch/Französisch brauchen mehr Zeilen.
 
@@ -108,21 +109,21 @@ konsistent bleiben. Die Figur spricht die Lernenden direkt an.
      Dokuments und die Grundlage für Voiceover und Bildschirmtexte.
    - **Voiceover-Skript** in der Zielsprache (Wortzahl zur Zieldauer: ~2,5 Wörter/Sekunde)
    - **Medienplan** — genau eine Festlegung pro Level:
-     - `FILM` → Seedance-Prompt (Englisch) + geplante Shot-Längen
+     - `FILM` → Video-Prompt (Englisch) + geplante Shot-Längen
      - `ANIMATION` → HyperFrames-Beat-Plan (welches Element erscheint zu welcher Aussage)
-     - optional `BILD` → GPT-Image-2-Prompt (Englisch) für den Interaktions-Screen
+     - optional `BILD` → Bild-Prompt (Englisch) für den Interaktions-Screen
    - **Interaktion vollständig ausformuliert** — Fragen, Optionen, Auflösungen, Feedbacktexte, XP
 5. **Abschluss-Check** — alle Fragen mit richtiger Antwort und Ablenkern
 6. **Zusammenfassung / Merkblatt** — alle Merksätze für den Abschluss-Screen
 7. **Quellen & Stand** — bei Fachthemen Pflicht
-8. **Produktionsschätzung** — Credits nach der Tabelle unten
+8. **Produktionsschätzung** — mit `kie.py preis` ausgerechnet (Credits und €), nie geschätzt
 
 **Medium richtig wählen** (bestimmt Kosten und Qualität):
 | Inhalt | Medium |
 |---|---|
-| Story-Moment, Emotion, Menschen in Situationen | FILM (Seedance) — teuer, sparsam einsetzen |
+| Story-Moment, Emotion, Menschen in Situationen | FILM (kie.ai-Video) — teuerster Posten, sparsam einsetzen |
 | Konzepte, Listen, Modelle, Regeln, Prozesse, Zahlen | ANIMATION (HyperFrames) — gratis, scharfer Text |
-| Kontext für einen Interaktions-Screen | BILD (GPT Image 2) — fast gratis |
+| Kontext für einen Interaktions-Screen | BILD (kie.ai) — wenige Cent |
 
 Richtwert: 2–3 Filme pro Schulung, alles andere Animation.
 
@@ -149,19 +150,19 @@ standardmäßig NICHT Teil der Schulung; nur bauen, wenn der User es ausdrückli
 ## ⛔ Freigabe-Gate
 
 `curriculum.md` an den User ausliefern und **auf ein explizites „Go" warten**. Vorher wird
-kein einziger Credit ausgegeben. Beim Übergeben diese Punkte zur Prüfung nennen:
+kein einziger Cent ausgegeben. Beim Übergeben diese Punkte zur Prüfung nennen:
 
 - Decken die Level die Lernziele ab — fehlt etwas Handlungsrelevantes?
 - Stimmen Fakten und Rechtsstand (Quellen genannt)?
 - Passen Ansprache und Beispiele zur Zielgruppe?
 - Ist die geschätzte Dauer realistisch?
-- Ist die Credit-Schätzung in Ordnung?
+- Ist die Kostenschätzung in Ordnung?
 
 Änderungswünsche im Dokument einarbeiten und erneut vorlegen. Erst nach dem „Go" → Teil 2.
 
 ---
 
-# TEIL 2 — PRODUKTION (verbraucht Credits)
+# TEIL 2 — PRODUKTION (verbraucht kie.ai-Guthaben)
 
 Ab hier ist `curriculum.md` die verbindliche Quelle. Nicht improvisieren, nicht umformulieren —
 was produziert wird, steht im Dokument. Fällt bei der Produktion doch ein inhaltlicher Fehler
@@ -169,50 +170,73 @@ auf: erst das Curriculum korrigieren, dann produzieren.
 
 ## Phase 3 — Referenzbild der Guide-Figur (Konsistenz-Anker!)
 
-```
-generate_image: model "gpt_image_2", 16:9, resolution "1k", quality "high", count 2
+Alle kie.ai-Aufrufe laufen über `/media-skill` (`scripts/kie.py`). Vor jedem Posten die Kosten
+mit `kie.py preis` ausrechnen; vor Phase 3 einmal `kie.py guthaben`.
+
+```bash
+python3 kie.py erzeugen --modell gpt-image-2-text-to-image --aufloesung 2k --anzahl 2 \
+  --prompt "<Figur exakt beschreiben>, no text, no captions" --projekt <schulung>
 ```
 - Figur exakt beschreiben (Farben, Form, Details, Umgebung) + „no text, no captions".
 - **Kandidaten ansehen und den OHNE eingebrannten Text wählen** — GPT Image 2 ist stark im
-  Text-Rendering und schreibt deshalb besonders gern den Namen ins Bild; der würde über
-  `image_references` in alle Videos durchbluten.
-- Die **Job-ID** dieses Bilds als `image_references` in JEDEN Video-Call geben.
+  Text-Rendering und schreibt deshalb besonders gern den Namen ins Bild; der würde über die
+  Bildreferenz in alle Videos durchbluten.
+- Die **URL des gewählten Bilds** (steht in `meta.json` bzw. in der Ausgabe) geht als
+  Bildreferenz in JEDEN Video- und Bild-Call (`--extra`, Feldname je Modell: `image_url`,
+  `image_urls` oder `input_image` — in der kie.ai-Doku des Modells nachsehen).
+- **⚠ kie.ai-URLs verfallen nach 24 Stunden.** Alle Aufrufe mit dieser Referenz am selben Tag
+  machen — oder die Datei selbst öffentlich bereitstellen (z. B. über den eigenen n8n-Server)
+  und diese URL verwenden.
+- Für Testmotive und Referenz reicht `gpt-image-2` (2K, 10 Credits); `google/nano-banana-pro`
+  (18 Credits) nur, wenn die Bildsprache sonst nicht trägt. Siehe `schulung/tools/` im Repo:
+  `kie_bilder.py` erledigt Referenz → Motive → Komprimierung als ganzen Lauf.
 
-## Phase 4 — Voiceover (ElevenLabs ÜBER Higgsfield)
+## Phase 4 — Voiceover (über kie.ai)
 
-**Warum über Higgsfield:** Direkte ElevenLabs-Free-Accounts blockieren Library-Stimmen per API
-und erlauben keine kommerzielle Nutzung. Higgsfields `text2speech_v2` mit `variant: "elevenlabs"`
-ist derselbe Stack, läuft über Higgsfield-Credits (~0,3 Credits/Text) mit kommerzieller Lizenz.
+| Modell | Kosten | wann |
+|---|---|---|
+| `google/gemini-2-5-pro-tts` | 0,1 Credit je Sekunde (40 s ≈ 4 Credits) | Standard — sehr günstig, gute Qualität |
+| `elevenlabs-multilingual-v2` | 12 Credits je 1.000 Zeichen | wenn eine bestimmte Stimme oder Sprache sonst nicht passt |
 
+```bash
+python3 kie.py erzeugen --modell google/gemini-2-5-pro-tts --sekunden 40 \
+  --prompt "<Voiceover-Text der Szene>" --projekt <schulung>
 ```
-generate_audio: model "text2speech_v2", variant "elevenlabs",
-                voice_type "preset", voice_id <aus list_voices>
-```
-- Bewährt für Deutsch: **„Ines"** (`023ebf5e-1970-40d8-825c-a5ef6a1dd4ff`) — ruhig, klar;
-  „Elena" (`ca83ca7f-c186-493d-bd69-0d765fa861b2`) spricht von Haus aus schneller.
-  Für andere Sprachen `list_voices` abfragen und per Test-Sample prüfen.
-- **⚠ TEMPO-REGEL:** TTS-Erzählstimmen sind fürs Lernen zu langsam. IMMER nachbeschleunigen:
+- **EIN Text pro Szene**, Absätze durch Leerzeilen — Gemini-TTS schneidet mehrere
+  `dialogue_turns` nach ~9 s ab.
+- Stimme einmal festlegen (Test-Sample, mit Whisper gegenprüfen) und für die ganze Schulung
+  beibehalten; die Stimmwahl geht per `--extra` mit (Feldname laut kie.ai-Doku).
+- **⚠ TEMPO-REGEL:** TTS-Erzählstimmen sind fürs Lernen oft zu langsam. Am Test-Sample prüfen
+  und bei Bedarf nachbeschleunigen:
   ```bash
   ffmpeg -i vo.mp3 -filter:a "atempo=1.15" -b:a 128k vo_fast.mp3
   ```
-  1,15x klingt natürlich (tonhöhen-neutral); Ziel ist normales Sprechtempo, nicht Hörbuch-Ruhe.
-  Faktor am Test-Sample verifizieren — je nach Stimme und Sprache passen auch 1,1 oder 1,2.
-- Danach die **beschleunigten** MP3s mit Whisper transkribieren (`--output_format json`) —
+  1,15x klingt natürlich (tonhöhen-neutral); je nach Stimme passen auch 1,1 oder 1,2.
+- Danach die **endgültigen** MP3s mit Whisper transkribieren (`--output_format json`) —
   die Segment-Timestamps sind die Choreografie-Grundlage für Phase 6 und legen die
   endgültigen Szenenlängen fest.
 
-## Phase 5 — Cineastische Videos (Seedance 2.0) — nur für die `FILM`-Level
+## Phase 5 — Filmszenen (kie.ai-Video) — nur für die `FILM`-Level
 
-**Immer Seedance 2.0, immer 1080p, immer 16:9** — die Länge ist der einzige variable Parameter
-und wird pro Shot passend gewählt.
+**Modellwahl** (Preise je Sekunde, 1080p; mit `kie.py preis` nachrechnen):
 
+| Modell | 1080p | wann |
+|---|---|---|
+| `bytedance/seedance-1.5-pro` | 7,5 Credits/s (10 s ≈ 0,32 €) | **Standard** — ruhig, stimmig, ohne Ton (brauchen wir nicht) |
+| `grok-imagine/image-to-video` | 8 Credits/s | Alternative, gut mit Startbild |
+| `kling-3-0` | 18 Credits/s | starke Bewegung, wenn 1.5-pro zu statisch ist |
+| `bytedance/seedance-2` | 102 Credits/s (10 s ≈ 4,40 €) | nur nach ausdrücklichem Wunsch, für eine einzelne Schlüsselszene |
+
+**Immer 1080p, immer 16:9** — die Länge ist der einzige variable Parameter und wird pro Shot
+passend gewählt (erlaubte Längen je Modell in der kie.ai-Doku prüfen).
+
+```bash
+python3 kie.py erzeugen --modell bytedance/seedance-1.5-pro --aufloesung 1080p --sekunden 10 \
+  --prompt "<englischer Prompt mit Stil-Block>" --projekt <schulung> \
+  --extra '{"image_url": "<Referenzbild-URL>", "aspect_ratio": "16:9"}'
 ```
-generate_video: model "seedance_2_0", aspect_ratio "16:9", resolution "1080p",
-                mode "std", duration <4–15 s>, generate_audio false,
-                medias: [Referenzbild als image_references]
-```
-- `mode: "std"` ist Pflicht — 1080p und 4k funktionieren nicht mit `"fast"`.
-- **Länge pro Shot bewusst wählen** (4–15 s erlaubt, kostet 9 Credits/Sekunde):
+- **Prompts nur auf Englisch** — deutsche werden ignoriert und trotzdem abgerechnet.
+- **Länge pro Shot bewusst wählen:**
 
   | Shot-Typ | Dauer |
   |---|---|
@@ -221,19 +245,17 @@ generate_video: model "seedance_2_0", aspect_ratio "16:9", resolution "1080p",
   | Ausdrucksvolle Szene mit Handlungsbogen | 12–15 s |
 
   Bei Sequenzen die Shot-Längen so planen, dass ihre **Summe knapp über der Voiceover-Länge**
-  liegt — jede überschüssige Sekunde wird weggeschnitten und ist bezahlt. Beispiel: 38 s
-  Voiceover → 15 + 15 + 9 s statt 15 + 15 + 15 s (spart 54 Credits).
+  liegt — jede überschüssige Sekunde wird weggeschnitten und ist bezahlt.
 - Identischer Stil-Block in jedem Prompt (Look, Licht, „no readable text, no captions,
-  no speech, nobody talking") — Seedance kann keinen sauberen Text rendern.
-- `get_cost: true` als Preflight, bevor eine ganze Sequenz beauftragt wird.
-- Schlägt der Server einen Preset vor: mit `declined_preset_id` wörtlich generieren.
+  no speech, nobody talking") — Videomodelle können keinen sauberen Text rendern.
+- Vor einer ganzen Sequenz die Gesamtkosten mit `kie.py preis` ausrechnen und nennen.
 
-**⚠ LÄNGE-REGEL: Voiceover länger als 15 s → Shots VERKETTEN, NIEMALS loopen.**
+**⚠ LÄNGE-REGEL: Voiceover länger als ein Shot → Shots VERKETTEN, NIEMALS loopen.**
 Boomerang-Loops (vor/zurück) sehen kaputt aus — die Figur verschwindet und taucht wieder auf.
 Stattdessen nahtlose Sequenz:
 1. Letzten Frame extrahieren: `ffmpeg -sseof -0.1 -i clip.mp4 -frames:v 1 last.jpg`
-2. `media_upload` → curl PUT → `media_confirm`
-3. Nächsten Shot mit `start_image: <media_id>` generieren, Prompt beginnt mit
+2. Den Frame öffentlich erreichbar machen (kie.ai-Datei-Upload laut Doku oder eigener Server/n8n)
+3. Nächsten Shot mit diesem Bild als Startbild (`--extra`) erzeugen, Prompt beginnt mit
    „SHOT: continuing seamlessly from the start frame — …" (Kamera/Handlung weiterführen)
 4. Shots per ffmpeg concat (vorher auf einheitliche fps/Auflösung normalisieren), auf
    VO-Länge + 1 s trimmen; fehlt < 1,5 s: letzten Frame einfrieren (`tpad=stop_mode=clone`).
@@ -243,11 +265,11 @@ Stattdessen nahtlose Sequenz:
 ## Phase 6 — Erklär-Animationen (HyperFrames) — für alle `ANIMATION`-Level
 
 Konzepte, Listen, Modelle, Regeln, Prozesse: als HTML/CSS/GSAP-Komposition bauen und zu MP4
-rendern — gestochen scharfer Text in JEDER Sprache (kann Seedance nicht), beat-genau zur Stimme.
+rendern — gestochen scharfer Text in JEDER Sprache (können Videomodelle nicht), beat-genau zur Stimme.
 
 - Pro Szene ein Ordner mit `index.html` nach dem HyperFrames-Kontrakt (`/hyperframes-core`):
   Root mit `data-composition-id/-width/-height/-duration` (**1920×1080**, damit die Animationen
-  zu den 1080p-Seedance-Clips passen; Dauer = VO_fast + 1 s), mindestens ein `class="clip"`,
+  zu den 1080p-Filmclips passen; Dauer = VO_fast + 1 s), mindestens ein `class="clip"`,
   EIN pausiertes GSAP-Timeline auf `window.__timelines["<id>"]`. Schriftgrößen und Abstände
   gegenüber einem 720p-Layout um Faktor 1,5 skalieren.
 - **Design = Look der Schulung:** dunkler Hintergrund, eine Akzentfarbe, Guide-Figur als
@@ -261,12 +283,14 @@ rendern — gestochen scharfer Text in JEDER Sprache (kann Seedance nicht), beat
   - Elemente nicht überlappen lassen — `npx hyperframes check` prüft Layout + WCAG-Kontrast
 - Loop: `npx hyperframes lint` → fixen → `npx hyperframes check` → `render --quality draft`
   (Frames extrahieren und ansehen!) → `render --quality high --output final.mp4`
-- Ergebnis wiegt ~4–8 MB pro 40-s-Szene in 1080p und kostet keine Credits.
+- Ergebnis wiegt ~4–8 MB pro 40-s-Szene in 1080p und kostet nichts.
 
-## Phase 7 — Bilder (GPT Image 2) für die interaktiven Screens
+## Phase 7 — Bilder (kie.ai) für die interaktiven Screens
 
-```
-generate_image: model "gpt_image_2", 16:9, resolution "1k", quality "high"
+```bash
+python3 kie.py erzeugen --modell gpt-image-2-text-to-image --aufloesung 2k \
+  --prompt "<Stil-Block>, <Motiv>, no readable text, no faces" --projekt <schulung> \
+  --extra '{"image_urls": ["<Referenzbild-URL>"]}'
 ```
 Bilder machen die Quiz-Screens lebendig — gleiche Bildwelt wie die Videos:
 - Startscreen-Hero (das Referenzbild wiederverwenden — kostenlos)
@@ -275,7 +299,7 @@ Bilder machen die Quiz-Screens lebendig — gleiche Bildwelt wie die Videos:
 - Header-Bild für Suchspiele, Abschlussbild für den Zusammenfassungs-Screen
 - Immer: Stil-Block der Videos + „no readable text, no faces" — bei GPT Image 2 besonders
   wichtig, sonst landen (oft falschsprachige) Beschriftungen im Bild
-- `quality: "high"` für Hero- und Szenario-Bilder, `"medium"` reicht für Deko im Hintergrund
+- 2K für Hero- und Szenario-Bilder; für Deko im Hintergrund reicht `nano-banana-2-lite` (1K, 4 Credits)
 - Komprimieren: `ffmpeg -i in.png -vf "scale=1024:-2" -q:v 4 out.jpg` → ~80 KB/Bild
 
 ## Phase 8 — Muxing (ffmpeg)
@@ -318,24 +342,29 @@ Lokal serven (`python3 -m http.server`), dann komplett durchklicken:
 
 ---
 
-## Kosten-Richtwerte (Higgsfield-Credits)
+## Kosten-Richtwerte (kie.ai)
+
+200 Credits = 1 US-Dollar ≈ 0,86 €. Zahlen gegenüber dem User **immer** mit
+`kie.py preis` ausrechnen, nie aus dieser Tabelle abschreiben — die Preise ändern sich.
 
 | Posten | Credits |
 |---|---|
-| **Seedance-Video 1080p** | **9 Credits pro Sekunde** (5 s = 45, 10 s = 90, 15 s = 135) |
-| Bild (gpt_image_2, 1k) | ~4 bei `high`, ~2 bei `medium` |
-| Referenzbild (2 Kandidaten) | ~8 |
-| Voiceover pro Szene | ~0,4 |
+| **Film 1080p, `seedance-1.5-pro`** | **7,5 pro Sekunde** (10 s = 75 ≈ 0,32 €) |
+| Film 1080p, `seedance-2` (nur auf Wunsch) | 102 pro Sekunde (10 s = 1.020 ≈ 4,40 €) |
+| Bild `gpt-image-2`, 2K | 10 |
+| Referenzbild (2 Kandidaten) | 20 |
+| Voiceover pro Szene (~40 s, Gemini-TTS) | ~4 |
 | HyperFrames-Renders | 0 (lokal) |
 
-**Beispielrechnung:** Kompakt-Lektion (4 Level, 1 Story-Video à 10 s, 3 Animationen, 3 Bilder)
-≈ 110 Credits · Volle Schulung (8 Level, 3 Story-Sequenzen mit zusammen ~105 s Filmmaterial,
-5 Animationen, 7 Bilder) ≈ 980 Credits.
+**Beispielrechnung:** Kompakt-Lektion (4 Level, 1 Film à 10 s, 3 Animationen, 3 Bilder,
+~140 s Voiceover) ≈ 140 Credits ≈ 0,60 € · Volle Schulung (8 Level, 3 Film-Sequenzen mit
+zusammen ~105 s, 5 Animationen, 7 Bilder, ~320 s Voiceover) ≈ 910 Credits ≈ 3,90 €.
+Dieselbe volle Schulung mit `seedance-2` statt 1.5-pro läge bei rund 46 €.
 
-Die Videosekunden dominieren die Kosten zu über 95 % — Bilder, Stimmen und die
-HyperFrames-Animationen fallen kaum ins Gewicht. Zwei Hebel: Konzepte konsequent als
-(kostenlose) HyperFrames-Animation lösen statt als Film, und Shot-Längen exakt auf die
-Voiceover zuschneiden. Die Schätzung gehört ins Curriculum, `balance` vor der Produktion prüfen.
+Die Filmsekunden dominieren die Kosten — Bilder, Stimmen und die HyperFrames-Animationen
+fallen kaum ins Gewicht. Zwei Hebel: Konzepte konsequent als (kostenlose)
+HyperFrames-Animation lösen statt als Film, und Shot-Längen exakt auf die Voiceover
+zuschneiden. Die Schätzung gehört ins Curriculum, `kie.py guthaben` vor der Produktion prüfen.
 
 ## Beispiel-Prompt (das gibt der User dir)
 
